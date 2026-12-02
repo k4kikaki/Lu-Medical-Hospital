@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lu Medical Hospital</title>
+<style>
+:root {
+  color-scheme: light;
+  --site-primary: #20b8c5;
+  --site-secondary: #f1f8fb;
+  --site-background: #ffffff;
+  --site-on-primary: #ffffff;
+  --site-on-secondary: #24565b;
+  --site-on-background: #26383d;
+  --site-font-body: Inter, "Segoe UI", Arial, sans-serif;
+  --site-font-heading: Inter, "Segoe UI", Arial, sans-serif;
+  --site-heading-scale: 1;
+  --site-spacing-scale: 1;
+  --site-radius-scale: 1;
+  --site-decoration-opacity: 1;
+  --muted: #6c8084;
+  --line: #e0ebeb;
+  --surface: #ffffff;
+  --surface-soft: #ffffff;
+  --ink: #26383d;
+  --muted-ink: #6c8084;
+  --line-color: #e0ebeb;
+  --primary: var(--site-primary);
+  --secondary: var(--site-secondary);
+  --bg: var(--site-background);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--site-font-body); background: #ffffff; color: var(--ink); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+#app { min-height: 100vh; width: 100%; border-radius: 0; background-color: var(--site-background); color: var(--site-on-background); overflow: hidden; }
+.container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.topbar { background: var(--site-on-secondary); color: light-dark(#fff,#eafafa); font-size: 12px; }
+.topbar-inner { display:flex; justify-content:space-between; align-items:center; gap:16px; min-height:38px; }
+.top-meta { display:flex; flex-wrap:wrap; gap:22px; }
+.top-meta span { display:flex; gap:7px; align-items:center; }
+.top-cta { color: #fff; opacity:.92; }
+header { position:sticky; top:0; z-index:20; background:var(--surface); border-bottom:1px solid var(--line-color); }
+.nav { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:24px; font-weight:800; letter-spacing:-1px; color:var(--ink); }
+.brand-mark { display:grid; place-items:center; width:36px; height:36px; border-radius:12px 12px 12px 4px; background:var(--primary); color:white; font-size:23px; font-weight:500; }
+.brand em { font-style:normal; color:var(--primary); }
+.nav-links { display:flex; gap:27px; align-items:center; color:var(--muted-ink); font-size:13px; font-weight:600; }
+.nav-links a:hover, .nav-links a.active { color:var(--primary); }
+.btn { border:0; border-radius:999px; padding:13px 21px; display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--primary); color:white; font-weight:700; font-size:13px; cursor:pointer; transition:transform .2s, filter .2s; }
+.btn:hover { filter:brightness(.95); transform:translateY(-1px); }
+.btn-outline { background:transparent; color:var(--ink); border:1px solid var(--line-color); }
+.menu-toggle { display:none; background:transparent; border:1px solid var(--line-color); color:var(--ink); border-radius:10px; padding:8px 11px; cursor:pointer; }
+.hero { background:var(--surface-soft); position:relative; isolation:isolate; }
+.hero::after { content:""; position:absolute; width:420px; height:420px; border-radius:50%; background:var(--primary); opacity:.08; right:7%; top:-150px; z-index:-1; }
+.hero-grid { display:grid; grid-template-columns:1fr .88fr; align-items:center; gap:50px; min-height:460px; padding-top:46px; padding-bottom:44px; }
+.eyebrow { display:inline-flex; align-items:center; gap:8px; color:#148e9a; background:light-dark(#dff6f6,#263f42); border-radius:999px; padding:8px 12px; font-size:11px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; }
+h1,h2,h3,p { margin-top:0; }
+h1 { font-family:var(--site-font-heading); font-size:calc(48px * var(--site-heading-scale)); line-height:1.09; letter-spacing:-2px; margin:20px 0 17px; max-width:570px; }
+h1 span { color:var(--primary); }
+.hero-copy { color:var(--muted-ink); line-height:1.8; font-size:14px; max-width:480px; margin-bottom:27px; }
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.hero-note { display:flex; align-items:center; gap:12px; margin-top:29px; color:var(--muted-ink); font-size:12px; }
+.avatar-stack { display:flex; padding-left:4px; }
+.avatar-stack span { width:29px; height:29px; margin-left:-5px; display:grid; place-items:center; border:2px solid var(--surface-soft); border-radius:50%; background:#d8ece9; font-size:14px; }
+.hero-visual { position:relative; min-height:370px; display:flex; align-items:center; justify-content:center; }
+.doctor-art { width:min(100%,430px); height:370px; position:relative; display:flex; align-items:flex-end; justify-content:center; }
+.doctor-art .halo { position:absolute; width:300px; height:300px; border-radius:50%; background:light-dark(#d4eeee,#29494c); bottom:12px; }
+.doctor-art svg { position:relative; z-index:1; width:100%; height:100%; max-width:400px; }
+.float-card { position:absolute; z-index:2; background:var(--surface); border:1px solid var(--line-color); box-shadow:0 14px 40px #24484a12; border-radius:15px; padding:15px 17px; display:flex; align-items:center; gap:11px; font-size:12px; }
+.float-card strong { display:block; color:var(--ink); font-size:13px; margin-bottom:3px; }
+.float-card small { color:var(--muted-ink); }
+.float-icon { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; background:light-dark(#e0f7f5,#294749); font-size:19px; }
+.float-one { top:38px; left:-10px; }.float-two { bottom:35px; right:-4px; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); padding:32px 0; gap:18px; }
+.stat { text-align:center; border-right:1px solid var(--line-color); }.stat:last-child { border:0; }
+.stat strong { color:#63aeb2; font-size:30px; letter-spacing:-1px; display:block; margin-bottom:5px; }
+.stat span { font-size:12px; color:var(--muted-ink); }
+.section { padding:82px 0; }
+.section-heading { text-align:center; max-width:620px; margin:0 auto 36px; }
+.section-heading h2 { font-size:calc(34px * var(--site-heading-scale)); letter-spacing:-1px; line-height:1.2; margin:15px 0 12px; }
+.section-heading p { color:var(--muted-ink); line-height:1.75; font-size:14px; }
+.service-wrap { background:var(--primary); border-radius:22px; padding:32px; color:white; }
+.service-intro { display:flex; justify-content:space-between; gap:30px; align-items:end; margin-bottom:25px; }
+.service-intro h2 { font-size:29px; max-width:350px; margin-bottom:0; letter-spacing:-.8px; }
+.service-intro p { font-size:12px; line-height:1.7; max-width:430px; margin:0; opacity:.9; }
+.service-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.service-card { padding:22px 18px; border-radius:14px; background:var(--surface); color:var(--ink); min-height:180px; border:1px solid #ffffff80; transition:transform .2s; }
+.service-card:hover { transform:translateY(-4px); }
+.service-symbol { display:grid; place-items:center; width:42px; height:42px; border-radius:12px; background:light-dark(#e1f6f4,#29494b); color:#1599a3; font-size:21px; margin-bottom:16px; }
+.service-card h3 { font-size:15px; margin-bottom:8px; }.service-card p { font-size:12px; line-height:1.65; color:var(--muted-ink); margin-bottom:12px; }.learn { font-size:12px; font-weight:800; color:#1599a3; }
+.about-grid { display:grid; grid-template-columns:.92fr 1fr; gap:64px; align-items:center; }
+.about-visual { min-height:390px; background:var(--surface-soft); border-radius:24px; position:relative; display:grid; place-items:center; overflow:hidden; }
+.about-visual .circle { width:275px; height:275px; border-radius:50%; background:light-dark(#d3efec,#2a494b); position:absolute; bottom:-55px; left:calc(50% - 137px); }
+.about-visual svg { width:83%; height:350px; position:relative; z-index:1; }
+.experience { position:absolute; top:25px; left:25px; background:var(--surface); border-radius:14px; padding:15px 18px; box-shadow:0 10px 30px #203b3b10; z-index:2; }
+.experience strong { display:block; color:var(--primary); font-size:25px; }.experience small { color:var(--muted-ink); font-size:11px; }
+.about-copy h2 { font-size:calc(35px * var(--site-heading-scale)); line-height:1.2; letter-spacing:-1px; margin:17px 0; }.about-copy p { color:var(--muted-ink); font-size:14px; line-height:1.8; }
+.check-list { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:24px 0 28px; font-size:13px; font-weight:650; }.check-list span { display:flex; gap:9px; align-items:center; }.check { color:var(--primary); font-weight:900; }
+.team-section { background:var(--surface-soft); }
+.team-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.team-card { background:var(--surface); border:1px solid var(--line-color); border-radius:17px; padding:18px; }
+.team-photo { height:190px; border-radius:12px; background:linear-gradient(145deg,#e4f3f2,#c6e5e2); overflow:hidden; display:grid; place-items:center; margin-bottom:17px; }
+.team-photo svg { height:210px; width:100%; }.team-card h3 { margin-bottom:5px; font-size:16px; }.team-card p { margin:0; color:var(--muted-ink); font-size:12px; }.team-meta { display:flex; justify-content:space-between; align-items:center; margin-top:15px; padding-top:14px; border-top:1px solid var(--line-color); color:var(--muted-ink); font-size:11px; }
+.faq-grid { display:grid; grid-template-columns:.7fr 1.3fr; gap:65px; }.faq-copy h2 { font-size:34px; line-height:1.2; letter-spacing:-1px; }.faq-copy p { color:var(--muted-ink); line-height:1.8; font-size:14px; }
+.faq-item { border-bottom:1px solid var(--line-color); }.faq-question { width:100%; display:flex; align-items:center; justify-content:space-between; gap:15px; text-align:left; padding:20px 0; background:transparent; border:0; color:var(--ink); font-weight:700; cursor:pointer; font-size:14px; }.faq-question span:last-child { color:var(--primary); font-size:22px; }.faq-answer { display:none; padding:0 30px 18px 0; color:var(--muted-ink); font-size:13px; line-height:1.8; }.faq-item.open .faq-answer { display:block; }
+.appointment { background:var(--surface-soft); }.appointment-grid { display:grid; grid-template-columns:.72fr 1.28fr; gap:55px; align-items:start; }.appointment-copy h2 { font-size:35px; line-height:1.2; letter-spacing:-1px; margin:15px 0; }.appointment-copy p { color:var(--muted-ink); line-height:1.8; font-size:14px; }.contact-line { display:flex; align-items:center; gap:12px; margin-top:22px; font-size:13px; }.contact-line .service-symbol { flex-shrink:0; margin:0; }
+.form-card { background:var(--surface); border:1px solid var(--line-color); border-radius:18px; padding:28px; }.form-card h3 { font-size:20px; margin-bottom:7px; }.form-card>p { color:var(--muted-ink); font-size:12px; margin-bottom:22px; }.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }.field { display:flex; flex-direction:column; gap:8px; }.field.full { grid-column:1/-1; }.field label { font-size:12px; font-weight:700; }.field input,.field select,.field textarea { width:100%; border:1px solid var(--line-color); border-radius:9px; padding:12px 13px; background:var(--surface); color:var(--ink); outline:none; font-size:13px; }.field input:focus,.field select:focus,.field textarea:focus { border-color:var(--primary); box-shadow:0 0 0 3px #20b8c51a; }.field textarea { resize:vertical; min-height:82px; }.form-card .btn { margin-top:19px; width:100%; }.form-message { display:none; margin-top:14px; border-radius:9px; background:light-dark(#e1f7ec,#203c30); color:light-dark(#17633e,#a8e6c3); padding:12px; font-size:13px; line-height:1.5; }
+.blog-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }.blog-card { border:1px solid var(--line-color); border-radius:15px; overflow:hidden; background:var(--surface); }.blog-image { height:155px; display:grid; place-items:center; background:var(--surface-soft); font-size:48px; }.blog-content { padding:18px; }.blog-content small { color:var(--primary); font-weight:800; font-size:10px; text-transform:uppercase; letter-spacing:.5px; }.blog-content h3 { font-size:15px; line-height:1.45; margin:9px 0; }.blog-content p { color:var(--muted-ink); font-size:12px; line-height:1.7; margin:0; }
+.newsletter { background:var(--primary); color:white; padding:29px 0; }.newsletter-inner { display:flex; align-items:center; justify-content:space-between; gap:25px; }.newsletter h2 { font-size:23px; margin:0 0 5px; }.newsletter p { margin:0; font-size:12px; opacity:.9; }.newsletter-form { display:flex; gap:8px; width:min(410px,100%); }.newsletter-form input { flex:1; min-width:0; border:1px solid #ffffff80; background:#ffffff20; color:white; border-radius:999px; padding:12px 16px; outline:none; }.newsletter-form input::placeholder { color:#ffffffc9; }.newsletter-form button { background:white; color:#188b94; border:0; border-radius:999px; padding:0 18px; font-weight:800; font-size:12px; cursor:pointer; }
+footer { background:var(--surface); padding:46px 0 20px; }.footer-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr 1.1fr; gap:30px; }.footer-brand p { color:var(--muted-ink); line-height:1.8; font-size:12px; max-width:260px; margin-top:15px; }.footer-col h3 { font-size:13px; margin-bottom:16px; }.footer-col a,.footer-col p { display:block; color:var(--muted-ink); font-size:12px; margin:0 0 12px; line-height:1.6; }.footer-bottom { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--line-color); margin-top:28px; padding-top:18px; color:var(--muted-ink); font-size:11px; }
+.toast { position:fixed; bottom:22px; right:22px; z-index:50; padding:14px 18px; max-width:340px; background:var(--surface); border:1px solid var(--line-color); box-shadow:0 12px 35px #0002; border-radius:12px; font-size:13px; display:none; }
+@media (max-width:900px) { .nav-links { gap:15px; }.nav-cta { display:none; }.hero-grid { gap:20px; }.hero-visual { min-height:320px; }.doctor-art { height:320px; }.float-one { left:0; }.service-grid { grid-template-columns:repeat(2,1fr); }.about-grid { gap:35px; }.team-grid { gap:14px; }.faq-grid { gap:35px; }.appointment-grid { gap:30px; }.footer-grid { grid-template-columns:1.3fr 1fr 1fr; }.footer-col:last-child { grid-column:2/4; } }
+@media (max-width:650px) { .container { width:min(100% - 32px, 540px); }.top-meta span:nth-child(2) { display:none; }.topbar-inner { min-height:34px; }.nav { min-height:68px; }.menu-toggle { display:block; }.nav-cta { display:inline-flex; padding:10px 13px; font-size:11px; }.nav-links { display:none; position:absolute; top:68px; left:0; right:0; background:var(--surface); padding:18px 24px 22px; border-bottom:1px solid var(--line-color); flex-direction:column; align-items:flex-start; gap:18px; }.nav-links.show { display:flex; }.hero-grid { grid-template-columns:1fr; padding-top:42px; gap:8px; }.hero-copy { max-width:100%; }.hero-visual { min-height:300px; }.doctor-art { height:300px; }.doctor-art .halo { width:250px; height:250px; }.float-one { top:8px; left:0; }.float-two { bottom:15px; right:0; }.stats { grid-template-columns:repeat(2,1fr); padding:25px 0; row-gap:24px; }.stat:nth-child(2) { border:0; }.stat strong { font-size:27px; }.section { padding:58px 0; }.section-heading h2 { font-size:29px; }.service-wrap { padding:23px 17px; border-radius:17px; }.service-intro { display:block; }.service-intro h2 { font-size:26px; margin-bottom:12px; }.service-grid { gap:10px; }.service-card { padding:17px 13px; min-height:185px; }.service-card h3 { font-size:14px; }.about-grid,.faq-grid,.appointment-grid { grid-template-columns:1fr; gap:30px; }.about-visual { min-height:320px; }.about-visual svg { height:300px; }.about-copy h2,.faq-copy h2,.appointment-copy h2 { font-size:30px; }.check-list { gap:13px 8px; font-size:12px; }.team-grid { grid-template-columns:1fr; }.team-photo { height:210px; }.team-photo svg { height:230px; }.faq-grid { gap:15px; }.form-card { padding:21px 16px; }.form-grid { grid-template-columns:1fr; }.field.full { grid-column:auto; }.blog-grid { grid-template-columns:1fr; }.blog-image { height:170px; }.newsletter-inner { align-items:flex-start; flex-direction:column; }.newsletter-form { width:100%; }.footer-grid { grid-template-columns:1fr 1fr; }.footer-brand { grid-column:1/-1; }.footer-col:last-child { grid-column:auto; }.footer-bottom { flex-direction:column; gap:8px; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar"><div class="container topbar-inner"><div class="top-meta"><span>✆ &nbsp; +63 (32) 555 0188</span><span>◷ &nbsp; Mon–Sat: 8:00 AM – 6:00 PM</span></div><a class="top-cta" href="#appointment">Your health, our priority ↗</a></div></div>
+  <header><nav class="container nav" aria-label="Main navigation"><a class="brand" href="#home" aria-label="Insove home"><span class="brand-mark">✚</span> ins<em>ove</em></a><button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="nav-links" id="navLinks"><a class="active" href="#home">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#team">Our Doctors</a><a href="#blog">Health Tips</a></div><a class="btn nav-cta" href="#appointment">Book an Appointment ↗</a></nav></header>
+  <main>
+    <section class="hero" id="home"><div class="container hero-grid"><div><span class="eyebrow">✦ &nbsp; Caring for your well-being</span><h1>We care about<br><span>your health.</span></h1><p class="hero-copy">Compassionate care. Trusted specialists. Better tomorrows. At Insove Medical Center, we bring thoughtful, patient-first healthcare closer to you and your family.</p><div class="hero-actions"><a class="btn" href="#appointment">Book an Appointment ↗</a><a class="btn btn-outline" href="#services">Explore Services</a></div><div class="hero-note"><div class="avatar-stack"><span>👩🏻‍⚕️</span><span>👨🏽‍⚕️</span><span>👩🏾‍⚕️</span></div><span><strong>Care you can trust</strong><br>Experienced professionals, every day.</span></div></div>
+      <div class="hero-visual"><div class="doctor-art"><div class="halo"></div><svg viewBox="0 0 390 390" role="img" aria-label="Illustration of a friendly doctor"><ellipse cx="200" cy="370" rx="120" ry="12" fill="#8abdb8" opacity=".22"/><path d="M117 365 Q120 267 148 224 L240 222 Q274 263 285 365Z" fill="#ffffff"/><path d="M155 227 L190 270 L220 227 L240 235 L262 365 L126 365 L143 240Z" fill="#d8e9e8"/><path d="M183 252 L194 273 L205 252 L220 365 L171 365Z" fill="#20b8c5"/><path d="M150 225 Q162 209 178 207 L220 207 Q244 216 251 238 L232 280 L205 254 L190 279 L166 253Z" fill="#f6fbfa" stroke="#d3e4e2" stroke-width="2"/><path d="M175 206 L177 178 L219 177 L222 210 L199 232Z" fill="#c98967"/><path d="M153 118 Q155 66 199 67 Q245 70 244 123 L235 166 Q220 199 198 199 Q171 193 160 162Z" fill="#dca17e"/><path d="M151 126 Q139 76 176 55 Q210 35 238 68 Q255 87 245 127 L235 110 Q228 99 219 86 Q194 101 167 94 L162 133Z" fill="#c9a47d"/><path d="M174 127 Q185 119 194 127 M208 127 Q218 119 227 127" fill="none" stroke="#654b43" stroke-width="3" stroke-linecap="round"/><path d="M195 137 L190 151 L201 153" fill="none" stroke="#bd795e" stroke-width="2" stroke-linecap="round"/><path d="M184 165 Q199 178 215 163" fill="none" stroke="#975f4d" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#536e72" stroke-width="4"><rect x="163" y="115" width="31" height="23" rx="8"/><rect x="207" y="115" width="31" height="23" rx="8"/><path d="M194 123 L207 123 M163 121 L153 117 M238 121 L247 117"/></g><path d="M142 241 Q113 261 118 311 L145 325 L166 277Z" fill="#fff" stroke="#d3e4e2" stroke-width="2"/><path d="M248 241 Q274 267 265 313 L241 326 L222 276Z" fill="#fff" stroke="#d3e4e2" stroke-width="2"/><path d="M119 305 Q135 293 151 316 L146 335 Q130 347 116 327Z" fill="#dca17e"/><path d="M264 305 Q247 294 235 317 L240 336 Q255 348 268 327Z" fill="#dca17e"/><rect x="229" y="277" width="29" height="39" rx="3" fill="#5b7779" transform="rotate(-8 229 277)"/><path d="M238 281 L249 281 L251 309 L240 310Z" fill="#b5d6d4"/><path d="M153 241 Q142 283 156 308" fill="none" stroke="#20b8c5" stroke-width="4"/><circle cx="154" cy="310" r="6" fill="#20b8c5"/><path d="M154 310 Q136 327 156 343 Q176 354 173 331" fill="none" stroke="#20b8c5" stroke-width="3"/></svg></div><div class="float-card float-one"><span class="float-icon">✚</span><span><strong>Patient-first care</strong><small>Here when you need us</small></span></div><div class="float-card float-two"><span class="float-icon">♡</span><span><strong>Trusted specialists</strong><small>Care with compassion</small></span></div></div>
+    </div></section>
+    <div class="container stats"><div class="stat"><strong>5,120+</strong><span>Happy Patients</span></div><div class="stat"><strong>26</strong><span>Medical Experts</span></div><div class="stat"><strong>53</strong><span>Care Services</span></div><div class="stat"><strong>10+</strong><span>Years of Caring</span></div></div>
+    <section class="section" id="services"><div class="container"><div class="service-wrap"><div class="service-intro"><h2>Our best services<br>for your well-being</h2><p>From preventive checkups to specialized treatments, our team is here to support every stage of your health journey with thoughtful, reliable care.</p></div><div class="service-grid"><article class="service-card"><div class="service-symbol">♧</div><h3>General Medicine</h3><p>Everyday care, routine checkups, and support for your overall health.</p><a class="learn" href="#appointment" data-service="General Medicine">Book a visit ↗</a></article><article class="service-card"><div class="service-symbol">♡</div><h3>Women's Health</h3><p>Personalized care and guidance through every stage of life.</p><a class="learn" href="#appointment" data-service="Women's Health">Book a visit ↗</a></article><article class="service-card"><div class="service-symbol">✚</div><h3>Nutrition & Wellness</h3><p>Practical advice to help you build healthier daily habits.</p><a class="learn" href="#appointment" data-service="Nutrition & Wellness">Book a visit ↗</a></article><article class="service-card"><div class="service-symbol">⌁</div><h3>Diagnostics</h3><p>Convenient testing and clear guidance for your next steps.</p><a class="learn" href="#appointment" data-service="Diagnostics">Book a visit ↗</a></article></div></div></div></section>
+    <section class="section" id="about"><div class="container about-grid"><div class="about-visual"><div class="circle"></div><div class="experience"><strong>10+ years</strong><small>of compassionate care</small></div><svg viewBox="0 0 350 350" role="img" aria-label="Illustration of a healthcare professional"><ellipse cx="175" cy="337" rx="104" ry="9" fill="#8abdb8" opacity=".25"/><path d="M93 337 Q97 245 130 207 L220 207 Q253 245 260 337Z" fill="#fff"/><path d="M151 208 L175 249 L198 208 L215 219 L232 337 L118 337 L136 220Z" fill="#dceeed"/><path d="M164 238 L175 255 L187 238 L200 337 L151 337Z" fill="#20b8c5"/><path d="M145 199 L146 174 L205 174 L207 207 L175 225Z" fill="#bb8063"/><path d="M127 114 Q128 69 174 66 Q222 69 223 116 L214 160 Q201 190 175 190 Q147 185 135 158Z" fill="#d9a080"/><path d="M124 119 Q112 74 150 51 Q187 33 215 60 Q236 81 224 125 L215 105 Q203 95 198 79 Q173 99 138 88 L134 126Z" fill="#574940"/><path d="M146 124 Q155 117 164 124 M187 124 Q196 117 205 124" fill="none" stroke="#624a40" stroke-width="3" stroke-linecap="round"/><path d="M170 137 L166 149 L177 151 M161 163 Q176 175 190 161" fill="none" stroke="#a66d58" stroke-width="2.5" stroke-linecap="round"/><path d="M125 223 Q103 248 111 292 L138 307 L155 261Z" fill="#fff" stroke="#d3e4e2" stroke-width="2"/><path d="M225 223 Q249 249 240 292 L215 307 L197 261Z" fill="#fff" stroke="#d3e4e2" stroke-width="2"/><path d="M144 216 L164 247 L175 231 L188 247 L207 216" fill="none" stroke="#cbdedd" stroke-width="2"/><path d="M204 227 Q227 243 211 267 Q194 286 205 306" fill="none" stroke="#20b8c5" stroke-width="4"/><circle cx="205" cy="307" r="6" fill="#20b8c5"/></svg></div><div class="about-copy"><span class="eyebrow">✦ &nbsp; A little about us</span><h2>Healthcare that puts <span style="color:var(--primary)">you first.</span></h2><p>We believe great healthcare starts with listening. Our team combines medical expertise with a warm, respectful approach, so every patient feels informed, supported, and cared for.</p><p>Whether you're visiting for a routine checkup or seeking specialist advice, we aim to make your experience clear, comfortable, and convenient.</p><div class="check-list"><span><b class="check">✓</b> Experienced care team</span><span><b class="check">✓</b> Patient-focused approach</span><span><b class="check">✓</b> Clear treatment guidance</span><span><b class="check">✓</b> Convenient appointments</span></div><a class="btn" href="#team">Meet Our Doctors ↗</a></div></div></section>
+    <section class="section team-section" id="team"><div class="container"><div class="section-heading"><span class="eyebrow">✦ &nbsp; The people behind your care</span><h2>Meet our medical team</h2><p>Dedicated professionals committed to listening carefully, explaining clearly, and helping you make informed decisions about your health.</p></div><div class="team-grid"><article class="team-card"><div class="team-photo"><svg viewBox="0 0 240 230" role="img" aria-label="Illustrated female doctor"><path d="M55 230 Q60 145 86 126 L154 126 Q182 151 188 230Z" fill="#fff"/><path d="M101 126 L120 151 L139 126 L153 140 L166 230 L74 230 L88 140Z" fill="#d5e8e6"/><path d="M110 148 L120 163 L131 148 L143 230 L97 230Z" fill="#20b8c5"/><path d="M98 111 L99 90 L141 90 L142 116 L120 132Z" fill="#d7a080"/><path d="M82 53 Q86 18 120 20 Q155 22 157 56 L150 91 Q138 113 120 112 Q99 109 89 87Z" fill="#e0aa89"/><path d="M81 63 Q72 26 102 10 Q136 -1 155 25 Q167 42 158 68 L149 48 Q128 51 105 39 L91 73Z" fill="#8b6246"/><path d="M98 65 Q106 59 113 65 M128 65 Q136 59 143 65" stroke="#604b40" stroke-width="2.5" fill="none"/><path d="M108 82 Q120 91 132 81" stroke="#a96e59" stroke-width="2.5" fill="none"/><path d="M88 142 Q73 159 79 187 L99 195 L108 160 M152 142 Q168 160 162 187 L143 195 L134 160" fill="#fff" stroke="#d1e3e1" stroke-width="2"/></svg></div><h3>Dr. Andrea Reyes</h3><p>Family Medicine</p><div class="team-meta"><span>Primary Care</span><a class="learn" href="#appointment" data-doctor="Dr. Andrea Reyes">Book a visit ↗</a></div></article><article class="team-card"><div class="team-photo"><svg viewBox="0 0 240 230" role="img" aria-label="Illustrated male doctor"><path d="M55 230 Q60 145 86 126 L154 126 Q182 151 188 230Z" fill="#fff"/><path d="M101 126 L120 151 L139 126 L153 140 L166 230 L74 230 L88 140Z" fill="#d5e8e6"/><path d="M110 148 L120 163 L131 148 L143 230 L97 230Z" fill="#20b8c5"/><path d="M98 111 L99 90 L141 90 L142 116 L120 132Z" fill="#ba8062"/><path d="M82 53 Q86 18 120 20 Q155 22 157 56 L150 91 Q138 113 120 112 Q99 109 89 87Z" fill="#c98d6c"/><path d="M81 60 Q73 22 104 13 Q137 2 156 26 L158 56 L148 45 Q122 50 92 40Z" fill="#55483f"/><path d="M98 65 Q106 59 113 65 M128 65 Q136 59 143 65" stroke="#543d35" stroke-width="2.5" fill="none"/><path d="M108 82 Q120 89 132 81" stroke="#925d4a" stroke-width="2.5" fill="none"/><path d="M88 142 Q73 159 79 187 L99 195 L108 160 M152 142 Q168 160 162 187 L143 195 L134 160" fill="#fff" stroke="#d1e3e1" stroke-width="2"/></svg></div><h3>Dr. Miguel Santos</h3><p>Internal Medicine</p><div class="team-meta"><span>Adult Health</span><a class="learn" href="#appointment" data-doctor="Dr. Miguel Santos">Book a visit ↗</a></div></article><article class="team-card"><div class="team-photo"><svg viewBox="0 0 240 230" role="img" aria-label="Illustrated female specialist"><path d="M55 230 Q60 145 86 126 L154 126 Q182 151 188 230Z" fill="#fff"/><path d="M101 126 L120 151 L139 126 L153 140 L166 230 L74 230 L88 140Z" fill="#d5e8e6"/><path d="M110 148 L120 163 L131 148 L143 230 L97 230Z" fill="#20b8c5"/><path d="M98 111 L99 90 L141 90 L142 116 L120 132Z" fill="#d8a083"/><path d="M82 53 Q86 18 120 20 Q155 22 157 56 L150 91 Q138 113 120 112 Q99 109 89 87Z" fill="#e4b18f"/><path d="M81 61 Q72 22 103 9 Q135 -2 155 26 Q168 46 158 77 L149 47 Q130 57 106 38 L91 74Z" fill="#493b36"/><path d="M98 65 Q106 59 113 65 M128 65 Q136 59 143 65" stroke="#604b40" stroke-width="2.5" fill="none"/><path d="M108 82 Q120 91 132 81" stroke="#a96e59" stroke-width="2.5" fill="none"/><path d="M88 142 Q73 159 79 187 L99 195 L108 160 M152 142 Q168 160 162 187 L143 195 L134 160" fill="#fff" stroke="#d1e3e1" stroke-width="2"/></svg></div><h3>Dr. Camille Lim</h3><p>Women's Health</p><div class="team-meta"><span>Women's Wellness</span><a class="learn" href="#appointment" data-doctor="Dr. Camille Lim">Book a visit ↗</a></div></article></div></div></section>
+    <section class="section"><div class="container faq-grid"><div class="faq-copy"><span class="eyebrow">✦ &nbsp; Good to know</span><h2>We've got answers.</h2><p>Have a question before your visit? Here are a few helpful details. If you need more information, our team is happy to assist.</p><a class="btn btn-outline" href="#appointment">Contact our team ↗</a></div><div class="faq-list"><div class="faq-item open"><button class="faq-question" aria-expanded="true"><span>How can I book an appointment?</span><span>−</span></button><div class="faq-answer">Use the appointment form on this page to submit your preferred service, date, and contact details. Our team can then confirm the booking with you.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What should I bring to my first visit?</span><span>+</span></button><div class="faq-answer">Please bring a valid ID, any relevant medical records, a list of current medications, and any insurance information you may need.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false"><span>Can I request a specific doctor?</span><span>+</span></button><div class="faq-answer">Yes. Select a preferred doctor in the appointment form. Availability will need to be confirmed by the clinic.</div></div><div class="faq-item"><button class="faq-question" aria-expanded="false"><span>What are your clinic hours?</span><span>+</span></button><div class="faq-answer">Our sample clinic hours are Monday to Saturday, 8:00 AM to 6:00 PM. Please contact the clinic to confirm current schedules and holiday hours.</div></div></div></div></section>
+    <section class="section appointment" id="appointment"><div class="container appointment-grid"><div class="appointment-copy"><span class="eyebrow">✦ &nbsp; We're here to help</span><h2>Book an appointment.</h2><p>Taking care of your health starts with one simple step. Send us your preferred appointment details and our team will follow up to confirm.</p><div class="contact-line"><span class="service-symbol">✆</span><span><strong>Call our clinic</strong><br>+63 (32) 555 0188</span></div><div class="contact-line"><span class="service-symbol">✉</span><span><strong>Email us</strong><br>hello@insove.example</span></div><div class="contact-line"><span class="service-symbol">⌖</span><span><strong>Visit us</strong><br>Cebu City, Philippines</span></div></div><form class="form-card" id="appointmentForm"><h3>Request a visit</h3><p>Fields marked with * are required.</p><div class="form-grid"><div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" placeholder="Your full name" required minlength="2"></div><div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" placeholder="you@example.com" required></div><div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" placeholder="09XX XXX XXXX" required pattern="[0-9+() -]{7,20}"></div><div class="field"><label for="service">Service *</label><select id="service" name="service" required><option value="">Select a service</option><option>General Medicine</option><option>Women's Health</option><option>Nutrition & Wellness</option><option>Diagnostics</option><option>Other / Not sure yet</option></select></div><div class="field"><label for="date">Preferred date *</label><input id="date" name="date" type="date" required></div><div class="field"><label for="doctor">Preferred doctor</label><select id="doctor" name="doctor"><option value="">No preference</option><option>Dr. Andrea Reyes</option><option>Dr. Miguel Santos</option><option>Dr. Camille Lim</option></select></div><div class="field full"><label for="notes">Additional notes</label><textarea id="notes" name="notes" placeholder="Share anything you'd like our team to know (optional)."></textarea></div></div><button class="btn" type="submit">Submit Appointment Request ↗</button><div class="form-message" id="formMessage" role="status"></div></form></div></section>
+    <section class="section" id="blog"><div class="container"><div class="section-heading"><span class="eyebrow">✦ &nbsp; From our health desk</span><h2>Small steps, healthier days.</h2><p>Simple reminders to help you look after your well-being between visits.</p></div><div class="blog-grid"><article class="blog-card"><div class="blog-image" aria-hidden="true">🥗</div><div class="blog-content"><small>Everyday wellness</small><h3>Build a balanced plate, one meal at a time</h3><p>Focus on variety, hydration, and habits that feel sustainable for your everyday life.</p></div></article><article class="blog-card"><div class="blog-image" aria-hidden="true">🚶</div><div class="blog-content"><small>Healthy habits</small><h3>Make movement part of your daily routine</h3><p>A little regular movement can be a helpful start. Choose activities that suit your abilities.</p></div></article><article class="blog-card"><div class="blog-image" aria-hidden="true">🌙</div><div class="blog-content"><small>Rest & recovery</small><h3>Give your sleep the attention it deserves</h3><p>A consistent wind-down routine can help you create a calmer transition into bedtime.</p></div></article></div></div></section>
+    <section class="newsletter"><div class="container newsletter-inner"><div><h2>Helpful health notes, occasionally.</h2><p>Subscribe for clinic updates and practical wellness tips.</p></div><form class="newsletter-form" id="newsletterForm"><input type="email" id="newsletterEmail" aria-label="Email address for newsletter" placeholder="Your email address" required><button type="submit">Subscribe ↗</button></form></div></section>
+  </main>
+  <footer><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">✚</span> ins<em>ove</em></a><p>Thoughtful, trusted healthcare for you and your family. Your well-being is at the heart of everything we do.</p></div><div class="footer-col"><h3>Quick Links</h3><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#team">Our Doctors</a><a href="#blog">Health Tips</a></div><div class="footer-col"><h3>Our Services</h3><a href="#appointment" data-service="General Medicine">General Medicine</a><a href="#appointment" data-service="Women's Health">Women's Health</a><a href="#appointment" data-service="Nutrition & Wellness">Nutrition & Wellness</a><a href="#appointment" data-service="Diagnostics">Diagnostics</a></div><div class="footer-col"><h3>Get in touch</h3><p>+63 (32) 555 0188</p><p>hello@insove.example</p><p>Cebu City, Philippines</p><p>Mon–Sat · 8 AM–6 PM</p></div></div><div class="footer-bottom"><span>© <span id="year"></span> Insove Medical Center. Demo website.</span><span>Designed with care · Privacy · Accessibility</span></div></div></footer>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+'use strict';
+
+// 1. Object literal: a simple configuration object for the clinic.
+const clinic = {
+  name: 'Lu Medical Hospital',
+  city: 'Cebu City',
+  phone: '+63 (32) 555 0188'
+};
+
+// 2. new Object(): create and populate an object dynamically.
+const clinicContact = new Object();
+clinicContact.email = 'hello@insove.example';
+clinicContact.hours = 'Monday–Saturday, 8:00 AM–6:00 PM';
+
+// 3. Constructor function: model a doctor record.
+function Doctor(name, specialty) {
+  this.name = name;
+  this.specialty = specialty;
+}
+const doctorFromConstructor = new Doctor('Dr. Andrea Reyes', 'Family Medicine');
+
+// 4. ES6 class: another clear model for appointment records.
+class AppointmentRecord {
+  constructor(patientName, service) {
+    this.patientName = patientName;
+    this.service = service;
+  }
+}
+const sampleAppointment = new AppointmentRecord('Demo Patient', 'General Medicine');
+
+// 5. Object.create(): create an object that inherits a method from a prototype.
+const patientPrototype = {
+  greet() { return `Welcome, ${this.name}. How can we help you today?`; }
+};
+const samplePatient = Object.create(patientPrototype);
+samplePatient.name = 'Alex';
+
+// 6. Factory function: create service objects without using `new`.
+function createService(name, description) {
+  return { name, description };
+}
+const generalService = createService('General Medicine', 'Routine checkups and everyday care.');
+
+// 7. Spread operator: copy clinic details and add a role-specific property.
+const clinicStaffProfile = { ...clinic, job: 'Patient Care Team' };
+
+// 8. Object.assign(): combine properties into a new object.
+const appointmentDefaults = Object.assign({}, { status: 'Pending' }, { channel: 'Website' });
+
+// 9. Object.fromEntries(): convert key/value pairs into an object.
+const clinicLocation = Object.fromEntries([['city', 'Cebu City'], ['country', 'Philippines']]);
+
+// 10. Computed property names: use a variable as the property key.
+const contactField = 'phone';
+const clinicQuickContact = { [contactField]: clinic.phone, email: clinicContact.email };
+
+// 11. Method shorthand: define a concise method on an object.
+const receptionist = {
+  name: 'Insove Reception',
+  greet() { return `Hello from ${this.name}.`; }
+};
+
+// 12. Getter and setter: expose a full name assembled from two properties.
+const patientNameParts = {
+  firstName: 'Jamie',
+  lastName: 'Santos',
+  get fullName() { return `${this.firstName} ${this.lastName}`; },
+  set fullName(value) {
+    const parts = value.trim().split(/\s+/);
+    this.firstName = parts.shift() || '';
+    this.lastName = parts.join(' ');
+  }
+};
+
+// 13. new Map(): store keyed appointment metadata.
+const appointmentMetadata = new Map();
+appointmentMetadata.set('status', 'Pending');
+appointmentMetadata.set('source', 'Website form');
+
+// 14. new Set(): keep service names unique.
+const availableServices = new Set(['General Medicine', "Women's Health", 'Nutrition & Wellness', 'Diagnostics', 'General Medicine']);
+
+// 15. new Date(): obtain today's date for the date picker minimum.
+const today = new Date();
+const localDateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+// 16. new Array(): create an array of featured health topics.
+const healthTopics = new Array('Preventive care', 'Healthy habits', 'Rest and recovery');
+
+// 17. new RegExp(): validate a simple phone-number format.
+const phonePattern = new RegExp('^[0-9+() -]{7,20}$');
+
+// 18. JSON parsing: convert serialized service data into a JavaScript object.
+const serializedService = '{"name":"Diagnostics","available":true}';
+const parsedService = JSON.parse(serializedService);
+
+// 19. structuredClone(): deep-copy nested configuration without sharing references.
+const clinicPreferences = { notifications: { email: true, sms: false }, language: 'en' };
+const copiedClinicPreferences = structuredClone(clinicPreferences);
+
+// 20. new Proxy(): observe property access on a safe, local demo object.
+const proxyTarget = { name: 'Lu Medical Hospital' };
+const proxiedClinic = new Proxy(proxyTarget, {
+  get(target, property, receiver) {
+    // This is intentionally quiet so the demo does not clutter the browser console.
+    return Reflect.get(target, property, receiver);
+  }
+});
+
+// ============================================================
+// Additional professor requirements (examples 1–6)
+// ============================================================
+
+// 1. ARRAYS: store the hospital's available departments/services.
+const hospitalServices = [
+  'General Medicine',
+  "Women's Health",
+  'Nutrition & Wellness',
+  'Diagnostics'
+];
+
+// 2. OBJECTS: group related hospital information into one object.
+const hospitalInformation = {
+  name: 'Lu Medical Hospital',
+  location: 'Cebu City, Philippines',
+  contactNumber: '+63 (32) 555 0188'
+};
+
+// 3. FUNCTIONS: a reusable function that returns a welcome message.
+function createHospitalWelcomeMessage(name) {
+  return `Welcome to ${name}. Your health is our priority.`;
+}
+const hospitalWelcomeMessage = createHospitalWelcomeMessage(hospitalInformation.name);
+
+// 4. FACTORY: a factory function creates appointment objects consistently.
+function createAppointment(patientName, service, preferredDate) {
+  return {
+    patientName,
+    service,
+    preferredDate,
+    status: 'Demo request'
+  };
+}
+const sampleFactoryAppointment = createAppointment('Sample Patient', hospitalServices[0], localDateString);
+
+// 5. JAVASCRIPT BASICS (VARIABLES): const stores values/references,
+// let is used for a value that changes, and var demonstrates legacy syntax.
+const hospitalDisplayName = hospitalInformation.name;
+let demoAppointmentCount = 0;
+var hospitalWebsiteVersion = '1.0';
+
+// 6. SINGLETON PATTERN: an IIFE creates one shared app-state instance.
+// Calling getInstance() repeatedly returns the exact same instance.
+const HospitalAppSingleton = (function () {
+  let instance;
+
+  function createInstance() {
+    return {
+      hospitalName: hospitalDisplayName,
+      appointmentCount: 0,
+      recordDemoAppointment() {
+        this.appointmentCount += 1;
+        return this.appointmentCount;
+      }
+    };
+  }
+
+  return {
+    getInstance() {
+      if (!instance) {
+        instance = createInstance();
+      }
+      return instance;
+    }
+  };
+})();
+
+const hospitalApp = HospitalAppSingleton.getInstance();
+const sameHospitalApp = HospitalAppSingleton.getInstance();
+// Singleton check: true means both variables refer to the same instance.
+const singletonIsWorking = hospitalApp === sameHospitalApp;
+
+// Keep examples available for review in DevTools without disrupting the page.
+window.insoveJavaScriptExamples = {
+  clinic, clinicContact, doctorFromConstructor, sampleAppointment, samplePatient,
+  generalService, clinicStaffProfile, appointmentDefaults, clinicLocation,
+  clinicQuickContact, receptionist, patientNameParts, appointmentMetadata,
+  availableServices, today, healthTopics, phonePattern, parsedService,
+  copiedClinicPreferences, proxiedClinic,
+  hospitalServices, hospitalInformation, createHospitalWelcomeMessage,
+  hospitalWelcomeMessage, createAppointment, sampleFactoryAppointment,
+  hospitalDisplayName, demoAppointmentCount, hospitalWebsiteVersion,
+  HospitalAppSingleton, hospitalApp, sameHospitalApp, singletonIsWorking
+};
+
+// Apply the requested hospital name consistently to the visible brand and page copy.
+document.title = 'Lu Medical Hospital';
+document.querySelectorAll('.brand').forEach(brand => {
+  const mark = brand.querySelector('.brand-mark');
+  brand.replaceChildren(mark, document.createTextNode(' Lu Medical Hospital'));
+  brand.setAttribute('aria-label', 'Lu Medical Hospital home');
+});
+const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let textNode;
+while ((textNode = textWalker.nextNode())) {
+  textNode.textContent = textNode.textContent.replaceAll('Insove Medical Center', 'Lu Medical Hospital');
+}
+
+// Functional navigation for small screens.
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('show');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  navLinks.classList.remove('show');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}));
+
+// Populate the date field and prevent past-date requests.
+const dateInput = document.getElementById('date');
+dateInput.min = localDateString;
+dateInput.value = localDateString;
+document.getElementById('year').textContent = String(today.getFullYear());
+
+// FAQ accordion: one answer stays open at a time.
+document.querySelectorAll('.faq-question').forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.closest('.faq-item');
+    const willOpen = !item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(other => {
+      other.classList.remove('open');
+      other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      other.querySelector('.faq-question span:last-child').textContent = '+';
+    });
+    if (willOpen) {
+      item.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+      button.querySelector('span:last-child').textContent = '−';
+    }
+  });
+});
+
+// Reuse the form to make service/doctor links helpful.
+document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+  const serviceSelect = document.getElementById('service');
+  const requested = link.dataset.service;
+  const option = [...serviceSelect.options].find(item => item.value === requested || item.textContent === requested);
+  if (option) serviceSelect.value = option.value;
+}));
+document.querySelectorAll('[data-doctor]').forEach(link => link.addEventListener('click', () => {
+  document.getElementById('doctor').value = link.dataset.doctor;
+}));
+
+// Demo-only appointment submission: validate and show a local confirmation.
+// No patient data is transmitted or stored; connect a secure backend before real use.
+const appointmentForm = document.getElementById('appointmentForm');
+const formMessage = document.getElementById('formMessage');
+appointmentForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const data = new FormData(appointmentForm);
+  const phone = String(data.get('phone') || '').trim();
+  if (!phonePattern.test(phone)) {
+    document.getElementById('phone').setCustomValidity('Please enter a valid phone number.');
+    document.getElementById('phone').reportValidity();
+    return;
+  }
+  document.getElementById('phone').setCustomValidity('');
+  const request = {
+    patientName: String(data.get('fullName')).trim(),
+    service: String(data.get('service')),
+    preferredDate: String(data.get('date')),
+    preferredDoctor: String(data.get('doctor') || 'No preference'),
+    status: appointmentMetadata.get('status')
+  };
+  // Use the Singleton to maintain one shared demo appointment counter.
+  demoAppointmentCount += 1;
+  const totalDemoRequests = hospitalApp.recordDemoAppointment();
+  const safeCopy = structuredClone(request);
+  formMessage.textContent = `Thank you, ${safeCopy.patientName}. Your ${safeCopy.service} request for ${safeCopy.preferredDate} has been prepared as a demo (demo request #${totalDemoRequests}). This prototype does not send bookings; please call the clinic to confirm.`;
+  formMessage.style.display = 'block';
+});
+
+// Demo newsletter: client-side acknowledgement only.
+document.getElementById('newsletterForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const email = document.getElementById('newsletterEmail').value.trim();
+  const toast = document.getElementById('toast');
+  toast.textContent = `Thanks! ${email} has been entered for the demo newsletter. No email was sent.`;
+  toast.style.display = 'block';
+  event.currentTarget.reset();
+  window.setTimeout(() => { toast.style.display = 'none'; }, 4500);
+});
+</script>
+</body>
+</html>
